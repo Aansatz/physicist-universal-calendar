@@ -12,8 +12,8 @@ A four-layer, torsion-free general-relativistic timekeeping and calendar archite
 | Layer | Scope & Frame | Metric / Model | Primary Output |
 | :--- | :--- | :--- | :--- |
 | **Layer 0** | Local observer proper time $\tau_{\mathrm{obs}}$ | Orthonormal Cartan tetrads, FNC, Conformal Fermi Coordinates (CFC) | Local tidal & peculiar-velocity clock rates ($\Delta f/f$) |
-| **Layer 1** | Solar System & Galactic chronometer | IAU 2000 `GCRS`/`BCRS` (`TCG` $\leftrightarrow$ `TCB`), DE440, 38-MSP `TT(PSR)` | $10$-yr galactic clock stability $\sigma/T = 1.922\times 10^{-16}$ ($60.7\,\mathrm{ns}$) |
-| **Layer 2** | Cosmological bridge | Lorentz boost ($v_{\odot-\mathrm{CMB}} = 369.82\,\mathrm{km\,s^{-1}}$), FLRW $t(z)/\eta(z)$ with $\Omega_r$, CMB $T_0$ anchor | Cosmic time axis & dipole anomaly uncertainty ($\Delta\boldsymbol{\beta}_{\mathrm{frame}}$) |
+| **Layer 1** | Solar System & Galactic chronometer | IAU 2000 `GCRS`/`BCRS` (`TCG` $\leftrightarrow$ `TCB`), DE440, 38-MSP `TT(PSR)` | $10$-yr galactic clock stability $\sigma/T = 1.922\times 10^{-16}$ ($60.7\\mathrm{ns}$) |
+| **Layer 2** | Cosmological bridge | Lorentz boost ($v_{\odot-\mathrm{CMB}} = 369.82\\mathrm{km\,s^{-1}}$), FLRW $t(z)/\eta(z)$ with $\Omega_r$, CMB $T_0$ anchor | Cosmic time axis & dipole anomaly uncertainty ($\Delta\boldsymbol{\beta}_{\mathrm{frame}}$) |
 | **Layer 3** | Planetary & cultural projection | Meeus 24-term solar longitude ($\lambda_\odot$), epoch-consistent $\Delta T$, Dershowitz–Reingold `R.D.` | Seasonal epochs, Kepler asymmetry & arithmetic calendar drift |
 
 ---
