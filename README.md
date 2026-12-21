@@ -80,3 +80,12 @@ cd paper
 pdflatex physicist_universal_calendar_en.tex
 pdflatex physicist_universal_calendar_en.tex
 ```
+
+---
+
+## Scope, Limitations & AI-Assisted Workflow
+
+- **Project Status:** This repository is an independent exploratory study and computational prototype, not a peer-reviewed journal publication.
+- **Layer 1 (Synthetic PTA Model):** The 38-pulsar `TT(PSR)` network in `src/pta_noise_budget.py` is a parametric Monte Carlo + Fisher simulation grounded in published noise budgets (Hobbs et al., EPTA, LOFAR), rather than a fit to raw radio-telescope `.tim`/`.par` TOA files.
+- **Layer 3 (Analytical Ephemerides):** Seasonal epochs and Earth rotation offsets use Jean Meeus's 24-term analytical series and quadratic $\Delta T$ benchmarks rather than direct binary JPL DE440/DE441 kernel evaluation.
+- **AI Assistance Disclosure:** Generative AI tools were used as collaborative assistants for literature organization, Python/Matplotlib implementation, and LaTeX drafting/editing. Problem framing, architectural decisions, bug auditing, and independent numerical verification (`tests/verify_all.py`) were directed and reviewed by the author.
