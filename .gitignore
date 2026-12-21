@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+.DS_Store

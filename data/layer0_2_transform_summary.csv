@@ -1,0 +1,12 @@
+Layer,Effect / Transformation,Fractional Clock Shift (df/f),Annual Cumulative Offset
+Layer 0,Geoid 1 cm elevation difference,1.091e-18,0.0344 ns/yr
+Layer 0,FNC cosmological tide (1 kpc),1.333e-14,420.70 ns/yr
+Layer 0,"FNC breakdown (100 Mpc, CFC req.)",1.333e-04,4207.0 s/yr
+Layer 1,TT(PSR) 38-MSP network (10 yr floor),1.922e-16,6.07 ns/yr
+Layer 1,TCG - TT (L_G),6.969290e-10,21.993 ms/yr
+Layer 1,TCB - TCG (L_C),1.480827e-08,467.313 ms/yr
+Layer 1,TCB - TDB (L_B),1.550520e-08,489.307 ms/yr
+Layer 2,Sun - CMB Lorentz Boost (370 km/s),7.609e-07,24.01 s/yr
+Layer 2,Local Group - CMB Boost (627 km/s),2.187e-06,69.02 s/yr
+Layer 2,Dipole Anomaly (NVSS+RACS 3.67x),1.025e-05,323.4 s/yr
+Layer 2,Dipole Anomaly (Flux-Weighted 4.33x),1.427e-05,450.2 s/yr

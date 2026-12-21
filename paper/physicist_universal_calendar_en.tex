@@ -1,0 +1,211 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{Multi-Scale Relativistic Chronometry \& Universal Calendar Architecture}}
+\fancyhead[R]{\small\textit{M. C. Ate\c{s}}}
+\fancyfoot[C]{\thepage}
+
+\title{\textbf{Multi-Scale Relativistic Chronometry and Universal Calendar Architecture:\\From Orthonormal Cartan Tetrads to Cosmological Time}}
+\author{Mehmet Cem Ate\c{s}}
+\date{December 21, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Conventional calendars remain anchored to incommensurable planetary cycles, secular tidal deceleration of Earth's rotation, and geocentric epochs. This work constructs a four-layer, torsion-free general-relativistic chronometry and calendar architecture that decouples physical timekeeping from local planetary dynamics while maintaining exact traceability across scales. Layer~0 establishes local proper time $\tau_{\mathrm{obs}}$ via orthonormal Cartan tetrads, Fermi Normal Coordinates (FNC), and Conformal Fermi Coordinates (CFC) for super-horizon validity. Layer~1 bridges the Geocentric and Barycentric Celestial Reference Systems (\texttt{TCG} $\leftrightarrow$ \texttt{TCB}) using IAU~2000 post-Newtonian potentials and DE440 ephemerides, anchored to an independent galactic millisecond pulsar timing array (\texttt{TT(PSR)}) whose $38$-pulsar GLS covariance and $3\times 3$ Fisher mode separation achieve a $10$-year fractional stability of $1.922\times 10^{-16}$ ($60.7\,\mathrm{ns}$). Layer~2 projects galactic time onto the FLRW cosmological manifold via Lorentz boost ($v_{\odot-\mathrm{CMB}} = 369.82\,\mathrm{km\,s^{-1}}$) and a thermometric CMB anchor ($T_0 = 2.72548\,\mathrm{K}$), explicitly parameterizing the cosmic dipole anomaly ($\Delta\boldsymbol{\beta}_{\mathrm{frame}}$). Layer~3 projects the monotonic SI-second axis onto planetary seasonal longitudes ($\lambda_\odot$) and modular cultural calendars via Rata Die (\texttt{R.D.}).
+\end{abstract}
+
+\section{Introduction and Physical Motivation}
+Historical calendar reforms---from the Julian and Gregorian intercalations to Isaac Newton's 1700 proposal for symmetric orbital months and his 1728 chronometric use of equinox precession ($\approx 50.29''\,\mathrm{yr}^{-1}$)~\cite{newton1728}---attempted to reconcile a rotating, tidally decelerating Earth with an eccentric orbit. Modern metrology, however, faces a deeper physical constraint: under general relativity, no universal coordinate time coincides with the proper time of observers at different gravitational potentials and peculiar velocities. Even on Earth's surface, a $1\,\mathrm{cm}$ elevation change induces a fractional frequency shift of $\Delta f/f \approx 1.091\times 10^{-18}$, comparable to optical lattice clock uncertainties ($\sim 10^{-19}$).
+
+To resolve this, we separate \emph{physical chronometry} (Layers~0--2) from \emph{planetary calendar projection} (Layer~3) within a strictly torsion-free Levi-Civita framework.
+
+\section{Layer 0: Local Proper Time, Cartan Tetrads, FNC, and CFC}
+In torsion-free general relativity ($T^\lambda{}_{\mu\nu} = 2\Gamma^\lambda_{[\mu\nu]} = 0$, $\nabla_\rho g_{\mu\nu} = 0$), an observer's ideal clock measures proper time $d\tau^2 = -c^{-2}g_{\mu\nu}dx^\mu dx^\nu$ along a timelike worldline $\gamma(\tau)$. Carrying an orthonormal Cartan tetrad $\{e_a{}^\mu\}$ with co-frame $\theta^a = e^a{}_\mu dx^\mu$ and spin connection $\omega^a{}_b$, Cartan's structure equations read:
+\begin{equation}
+\Theta^a = d\theta^a + \omega^a{}_b \wedge \theta^b = 0, \qquad
+\Omega^a{}_b = d\omega^a{}_b + \omega^a{}_c \wedge \omega^c{}_b = \frac{1}{2} R^a{}_{bcd}\,\theta^c \wedge \theta^d.
+\end{equation}
+Expanding in Fermi Normal Coordinates (FNC) around $\gamma(\tau)$ yields the Manasse--Misner tidal metric~\cite{manasse1963}:
+\begin{equation}
+g_{00}^F = -1 - R_{0l0m}^F x_F^l x_F^m, \quad
+g_{0a}^F = -\frac{2}{3} R_{0lam}^F x_F^l x_F^m, \quad
+g_{ab}^F = \delta_{ab} - \frac{1}{3} R_{albm}^F x_F^l x_F^m,
+\end{equation}
+with proper-to-coordinate rate $d\tau_{\mathrm{obs}}/dt_F \simeq 1 + \frac{1}{2} R_{0l0m}^F x_F^l x_F^m - \frac{1}{2}\beta^2$. For an observer moving with peculiar velocity $c\beta(t)$ relative to the FLRW Hubble flow, Fermi--Walker transport introduces an effective acceleration $\Phi_{\hat{0}\hat{1}} = \gamma^3 d\beta/dt$ and gravitomagnetic tidal fields proportional to $U = -\ddot{a}/a$ and $W = H^2 + k/a^2$~\cite{mashhoon2026}.
+
+When spatial scales approach the Hubble horizon ($|\mathbf{x}_F| \sim cH^{-1}$), standard FNC breaks down (reaching $\Delta f/f \sim 1.333\times 10^{-4}$ at $100\,\mathrm{Mpc}$). Conformal Fermi Coordinates (CFC) factor out the local expansion $a_F(\tau_F)$ via conformal proper time $d\eta_F = a_F^{-1}(\tau)d\tau$ and $\tilde{g}_{\mu\nu} = a_F^{-2}g_{\mu\nu}$, extending local inertial validity to super-horizon scales~\cite{cfc2015}.
+
+\section{Layer 1: Solar System Ephemerides and Galactic Chronometer}
+\subsection{IAU 2000 GCRS/BCRS Transformations}
+Within the Solar System, the IAU~2000 resolutions define the Geocentric (\texttt{GCRS}, coordinate time \texttt{TCG}) and Barycentric (\texttt{BCRS}, coordinate time \texttt{TCB}) metrics~\cite{soffel2003}. To $\mathcal{O}(c^{-4})$, the secular and periodic transformation between \texttt{TCB} and \texttt{TCG} is governed by:
+\begin{equation}
+\mathrm{TCB} - \mathrm{TCG} = \frac{1}{c^2} \int_{t_0}^{t} \left( \frac{v_E^2}{2} + w_{0,\mathrm{ext}}(\mathbf{x}_E) \right) dt + \frac{\mathbf{v}_E \cdot (\mathbf{x}-\mathbf{x}_E)}{c^2} + \mathcal{O}(c^{-4}),
+\end{equation}
+yielding a secular drift of $46.731\,\mathrm{s\,cy^{-1}}$ ($\Delta f/f = 1.4808\times 10^{-8}$) plus an annual eccentricity term of $\pm 1.658\,\mathrm{ms}$, while $\mathrm{TCG}-\mathrm{TT}$ drifts at $L_G = 6.969290134\times 10^{-10}$ ($2.199\,\mathrm{s\,cy^{-1}}$)~\cite{soffel2003,park2021}. Following Klioner~\cite{klioner2026}, scaled times (\texttt{TT}, \texttt{TDB}) do not remove inter-body linear drifts; hence unscaled \texttt{TCB} remains the fundamental Solar System coordinate axis.
+
+\subsection{Galactic Chronometer \texttt{TT(PSR)} and Fisher Mode Separation}
+To establish an atomic-independent galactic timescale \texttt{TT(PSR)}~\cite{hobbs2012,hobbs2020}, $N$ millisecond pulsars (MSPs) are reduced to the Solar System Barycenter via DE440~\cite{park2021}. Dual-band radio observations ($\nu_1, \nu_2$) remove interstellar plasma dispersion ($\Delta_{\mathrm{DM}} \propto \nu^{-2}$) with infinite-frequency residual variance~\cite{donner2020}:
+\begin{equation}
+\sigma_\infty^2 = \frac{\sigma_1^2 \nu_1^4 + \sigma_2^2 \nu_2^4}{(\nu_1^2 - \nu_2^2)^2}.
+\end{equation}
+Each pulsar's timing residual covariance combines white noise and a Fourier-basis Gaussian Process red-noise spectrum:
+\begin{equation}
+\mathbf{C}_I = \mathbf{N}_I + \mathbf{F}_I \boldsymbol{\Phi}_I \mathbf{F}_I^T, \qquad
+S_I(f) = \frac{A_I^2}{12\pi^2} \left(\frac{f}{1\,\mathrm{yr}^{-1}}\right)^{-\gamma_I}\,\mathrm{yr}^3.
+\end{equation}
+Marginalizing the quadratic spin-down design matrix $\mathbf{M}_I = [\mathbf{1}, t, \frac{1}{2}t^2]$ via Generalized Least Squares (GLS) gives $\mathbf{C}_{I,\mathrm{post}} = \mathbf{C}_I - \mathbf{M}_I(\mathbf{M}_I^T\mathbf{C}_I^{-1}\mathbf{M}_I)^{-1}\mathbf{M}_I^T$.
+
+Across the pulsar array, a universal clock error produces a monopole correlation ($\Gamma^{\mathrm{clk}}_{IJ} = 1$), ephemeris errors produce a dipole ($\Gamma^{\mathrm{eph}}_{IJ} = \cos\zeta_{IJ}$), and a stochastic gravitational-wave background produces the Hellings--Downs quadrupole ($\Gamma^{\mathrm{HD}}_{IJ}$). The $3\times 3$ Fisher information matrix across Fourier bins $f_k$ is:
+\begin{equation}
+\mathcal{F}_{\alpha\beta} = \sum_{k=1}^{16} \mathrm{Tr}\!\left[ \mathbf{C}(f_k)^{-1} \boldsymbol{\Gamma}^\alpha\, \mathbf{C}(f_k)^{-1} \boldsymbol{\Gamma}^\beta \right], \qquad \alpha,\beta \in \{\mathrm{clk}, \mathrm{eph}, \mathrm{HD}\}.
+\end{equation}
+
+Table~\ref{tab:fisher} and Figures~\ref{fig:pta_scaling}--\ref{fig:pta_noise} summarize the network scaling and reference pulsar noise budgets over a $10$-year baseline ($N_{\mathrm{TOA}} = 260$).
+
+\begin{table}[H]
+\centering
+\caption{Fisher mode separation and $10$-year clock stability across PTA network sizes ($T_{\mathrm{obs}} = 10\,\mathrm{yr}$).}
+\label{tab:fisher}
+\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Network Configuration & $N$ & $\sigma_{\mathrm{raw}}$ (ns) & $\sigma_{\mathrm{marg}}$ (ns) & Degradation & $\mathrm{cond}(\mathcal{F})$ & $r(\mathrm{clk,eph})$ & $\sigma/T$ ($10\,\mathrm{yr}$) \\
+\midrule
+Minimal & 3 & 88.2 & 105.6 & $1.20\times$ & 11.5 & $+0.02$ & $3.35\times 10^{-16}$ \\
+Gold Core & 5 & 78.3 & 89.0 & $1.14\times$ & 10.0 & $+0.13$ & $2.82\times 10^{-16}$ \\
+Medium Core & 10 & 65.5 & 68.9 & $1.05\times$ & 11.1 & $+0.01$ & $2.18\times 10^{-16}$ \\
+Standard PTA & 20 & 61.7 & 64.5 & $1.04\times$ & 12.0 & $-0.01$ & $2.04\times 10^{-16}$ \\
+Full Heterogeneous & 38 & 58.7 & 60.7 & $1.03\times$ & 13.1 & $-0.03$ & $1.92\times 10^{-16}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{../figures/pta_network_scaling.png}
+\caption{Marginalized \texttt{TT(PSR)} monopole clock uncertainty (left) and inter-mode cross-correlations against ephemeris dipole and Hellings--Downs GWB modes (right) as the network scales from $N=3$ to $N=38$ millisecond pulsars.}
+\label{fig:pta_scaling}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{../figures/pulsar_noise_breakdown.png}
+\caption{Noise variance decomposition for benchmark MSPs (left) and $10$-year power spectral density crossover between red timing noise and white/chromatic floors (right).}
+\label{fig:pta_noise}
+\end{figure}
+
+\section{Layer 2: Cosmological Bridge, CMB Anchor, and Dipole Tension}
+Transitioning from \texttt{TCB} to the cosmological rest frame requires a Lorentz boost by the Solar System's peculiar velocity relative to the CMB, $v_{\odot-\mathrm{CMB}} = 369.82\,\mathrm{km\,s^{-1}}$ ($\beta \approx 1.2336\times 10^{-3}$), producing an isotropic second-order time-dilation shift $\Delta f/f = 1 - \gamma^{-1} \approx 7.609\times 10^{-7}$ ($24.01\,\mathrm{s\,yr^{-1}}$). In the flat $\Lambda$CDM FLRW metric ($ds^2 = -c^2 dt^2 + a(t)^2 d\mathbf{x}^2$), cosmic time $t(z)$ and conformal time $\eta(z)$ follow:
+\begin{equation}
+t(z) = \frac{1}{H_0} \int_z^\infty \frac{dz'}{(1+z')E(z')}, \quad
+\eta(z) = \frac{1}{H_0} \int_z^\infty \frac{dz'}{E(z')}, \quad
+E(z) = \sqrt{\Omega_r(1+z)^4 + \Omega_m(1+z)^3 + \Omega_\Lambda}.
+\end{equation}
+For $H_0 = 67.4\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, $\Omega_r = 9.2\times 10^{-5}$, $\Omega_m = 0.315$, and $\Omega_\Lambda = 0.685$, numerical integration yields $t_0 = 13.7904\,\mathrm{Gyr}$, $\eta_0 = 46.1327\,\mathrm{Gyr}$, and a recombination epoch ($z \approx 1090$) at $t \approx 371\,\mathrm{kyr}$. Any extragalactic observer can share the thermometric epoch anchor $T_{\mathrm{CMB}}(z=0) = 2.72548 \pm 0.00057\,\mathrm{K}$ ($T(z) = T_0(1+z)$)~\cite{fixsen2009}.
+
+However, Ellis--Baldwin number-count tests reveal a cosmic dipole anomaly: while CMB kinematics predict $D_{\mathrm{kin}} = [2 + x(1+\alpha)]\beta$, CatWISE2020 quasars ($\approx 2.0$--$2.5\times$, $3.27\sigma$--$5.7\sigma$)~\cite{secrest2021} and NVSS+RACS+LoTSS-DR2 radio galaxies ($3.67\pm 0.49\times$, $5.4\sigma$)~\cite{bohme2025} report excess dipole amplitudes (whereas Quaia quasar analyses recover consistency under $|b|<40^\circ$ Galactic masking~\cite{mittal2024}). Layer~2 therefore retains an explicit frame-calibration vector $\Delta\boldsymbol{\beta}_{\mathrm{frame}}$, spanning a systematic clock-rate band from $116.2\,\mathrm{s\,yr^{-1}}$ (CatWISE $\approx 2.2\times$) through $323.4\,\mathrm{s\,yr^{-1}}$ (NVSS+RACS $3.67\times$) up to $450.2\,\mathrm{s\,yr^{-1}}$ ($4.33\times$ flux-weighted radio upper bound). Figures~\ref{fig:hierarchy} and~\ref{fig:flrw} illustrate the full multi-scale clock hierarchy and the FLRW/Doppler frame bounds.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../figures/metric_clock_hierarchy.png}
+\caption{Multi-scale fractional clock-rate offsets $|\Delta f/f|$ and annual cumulative accumulations across Layers~0--2. The amber bar marks the $100\,\mathrm{Mpc}$ scale where standard FNC breaks down and CFC becomes mandatory.}
+\label{fig:hierarchy}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{../figures/flrw_cosmic_time_dipole.png}
+\caption{Left: Flat $\Lambda$CDM cosmic time $t(z)$ and conformal time $\eta(z)$ with radiation density $\Omega_r$ included. Right: Line-of-sight relativistic Doppler shift $\Delta\nu/\nu$ (ppm) vs. angle $\theta$ from the dipole apex across CMB and extragalactic matter-dipole amplitudes.}
+\label{fig:flrw}
+\end{figure}
+
+\section{Layer 3: Planetary Dynamics and Cultural Calendar Projection}
+Layer~3 projects the uninterrupted \texttt{TCB/TDB} axis onto planetary orbital phases without perturbing the underlying SI-second chronometer. Using Jean Meeus's 24-term solar longitude algorithm ($\lambda_\odot = 0^\circ, 90^\circ, 180^\circ, 270^\circ$)~\cite{meeus1998} and Dershowitz--Reingold's Rata Die (\texttt{R.D.}) integer axis~\cite{dr2018}, 2026 seasonal lengths exhibit Kepler's second-law asymmetry: Spring $92.74\,\mathrm{d}$, Summer $93.65\,\mathrm{d}$, Autumn $89.86\,\mathrm{d}$, and Winter $88.98\,\mathrm{d}$ ($4.67\,\mathrm{d}$ spread).
+
+Over $3000$ years (2000--5000~CE), secular tropical-year shortening ($\approx -6.16\times 10^{-6}\,\mathrm{d\,cy^{-1}}$) accumulates $+23.71\,\mathrm{d}$ drift in the Julian calendar, $+1.21\,\mathrm{d}$ in the Gregorian calendar, $+0.46\,\mathrm{d}$ in the French Arithmetic rule, and $+0.30\,\mathrm{d}$ in the 2820-year Persian Arithmetic cycle (Figure~\ref{fig:cal_drift}). Over 2000--3000~CE, Earth's rotational deceleration accumulates $\Delta T = \mathrm{TT} - \mathrm{UT} = 63.8 + 31.0\,[(y-2000)/100]^2 \approx 3164\,\mathrm{s}$ ($52.7\,\mathrm{min}$) under a J2000-anchored quadratic benchmark, and reaches $\approx 4436\,\mathrm{s}$ ($73.9\,\mathrm{min}$) under the 1820-referenced Morrison--Stephenson parabola~\cite{morrison2004} (Figure~\ref{fig:earth_rot}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{../figures/tropical_year_calendar_drift.png}
+\caption{Secular evolution of seasonal and mean tropical year lengths from 1000 to 3000~CE (left) and $3000$-year cumulative drift of arithmetic calendars from 2000 to 5000~CE (right).}
+\label{fig:cal_drift}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{../figures/earth_rotation_delta_t.png}
+\caption{Left: Forward accumulation of $\Delta T = \mathrm{TT} - \mathrm{UT}$ from 2000 to 3000~CE under J2000-anchored quadratic, pure tidal-friction, and Morrison--Stephenson (1820-referenced) models. Right: 2026 astronomical season durations showing the $4.67\,\mathrm{d}$ Kepler asymmetry.}
+\label{fig:earth_rot}
+\end{figure}
+
+\section{Worked Example: Winter Solstice 2026 Across Layers 0--3}
+To illustrate the end-to-end operation of the four-layer architecture at a single physical event, we evaluate the 2026 Northern Winter Solstice ($\lambda_\odot = 270^\circ$ on December~21, 2026) referenced to the IAU~2000 epoch (\texttt{JD\_TT} $= 2443144.5003725$, January~1, 1977, $00{:}00{:}00\;\mathrm{TAI}$). Table~\ref{tab:solstice2026} summarizes the exact numerical mapping across all four layers.
+
+\begin{table}[H]
+\centering
+\caption{Multi-layer coordinate, chronometer, and calendar mapping for the Winter Solstice 2026 ($\lambda_\odot = 270^\circ$).}
+\label{tab:solstice2026}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Layer & Quantity / Scale & Value at Winter Solstice 2026 \\
+\midrule
+Layer~0 & Geoid gravitational shift ($1\,\mathrm{m}$ height) & $\Delta f/f = 1.091\times 10^{-16}$ ($172.05\,\mathrm{ns}$ since 1977) \\
+Layer~0 & FNC cosmological tidal shift ($r = 1\,\mathrm{AU}$) & $\Delta f/f = 3.133\times 10^{-31}$ (negligible) \\
+\midrule
+Layer~1 & Elapsed continuous \texttt{TT} since 1977 & $1{,}576{,}961{,}450.220\,\mathrm{s}$ ($18{,}251.868637\,\mathrm{d}$) \\
+Layer~1 & Orbital periodic offset (\texttt{TDB} $-$ \texttt{TT}) & $-0.3779\,\mathrm{ms}$ \\
+Layer~1 & Cumulative \texttt{TCG} $-$ \texttt{TT} (since 1977) & $+1.099030\,\mathrm{s}$ \\
+Layer~1 & Cumulative \texttt{TCB} $-$ \texttt{TDB} (since 1977) & $+24.451165\,\mathrm{s}$ \\
+Layer~1 & Cumulative \texttt{TCB} $-$ \texttt{TCG} (since 1977) & $+23.351757\,\mathrm{s}$ \\
+Layer~1 & Barycentric Julian Date (\texttt{JD\_TCB}) & $2461396.36929230$ \\
+Layer~1 & Galactic 38-MSP \texttt{TT(PSR)} floor & $\pm 60.7\,\mathrm{ns}$ ($\sigma/T = 1.922\times 10^{-16}$ over $10\,\mathrm{yr}$) \\
+\midrule
+Layer~2 & Solar--CMB Lorentz offset ($369.82\,\mathrm{km\,s^{-1}}$) & $\Delta f/f = 7.6087\times 10^{-7}$ ($1199.860\,\mathrm{s}$ since 1977) \\
+Layer~2 & Cosmic dipole anomaly band ($3.67\times$) & $\Delta f/f = 1.0248\times 10^{-5}$ ($16{,}160.873\,\mathrm{s}$ since 1977) \\
+Layer~2 & FLRW cosmic / conformal time ($z=0$) & $t_0 = 13.7904\,\mathrm{Gyr}$, $\eta_0 = 46.1327\,\mathrm{Gyr}$ \\
+Layer~2 & Thermometric CMB epoch anchor & $T_{\mathrm{CMB}} = 2.72548 \pm 0.00057\,\mathrm{K}$ \\
+\midrule
+Layer~3 & Dynamical / Universal Time (\texttt{JDE} / \texttt{UT}) & $2461396.369009$ / \texttt{2026-12-21 20:50 UT} ($\Delta T = 69.20\,\mathrm{s}$) \\
+Layer~3 & Rata Die (\texttt{R.D.}) / Gregorian / Julian & $739971$ / \texttt{2026-12-21} / \texttt{2026-12-08} \\
+Layer~3 & Persian (2820-yr) / Islamic (Arithmetic) & \texttt{1405-09-30} / \texttt{1448-07-11} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusion}
+A truly universal calendar cannot be a planetary seasonal count; it must be a stratified relativistic chronometer. By confining local curvature and peculiar motion to FNC/CFC tetrads (Layer~0), anchoring Solar System \texttt{TCB} to a $38$-pulsar \texttt{TT(PSR)} consensus clock (Layer~1), bridging to FLRW cosmic time with explicit CMB/matter dipole calibration (Layer~2), and treating planetary/cultural calendars as pure projections (Layer~3), the architecture achieves $10^{-16}$-level galactic stability while remaining compatible with any extragalactic observer.
+
+\begin{thebibliography}{15}
+\bibitem{newton1728} Newton, I. (1728). \textit{The Chronology of Ancient Kingdoms Amended}. London: J. Tonson.
+\bibitem{manasse1963} Manasse, F. K., \& Misner, C. W. (1963). Fermi normal coordinates and some basic concepts in differential geometry. \textit{J. Math. Phys.}, 4(6), 735--745.
+\bibitem{cfc2015} Dai, L., Pajer, E., \& Schmidt, F. (2015). Conformal Fermi coordinates. \textit{JCAP}, 11, 043 (arXiv:1502.02011).
+\bibitem{mashhoon2026} Mashhoon, B. (2026). Generic peculiar motions in FLRW spacetimes. arXiv:2605.05265.
+\bibitem{soffel2003} Soffel, M., Klioner, S. A., Petit, G., et al. (2003). The IAU 2000 resolutions for astrometry, celestial mechanics, and metrology in the relativistic framework. \textit{AJ}, 126, 2687--2706.
+\bibitem{park2021} Park, R. S., Folkner, W. M., Williams, J. G., \& Boggs, D. H. (2021). The JPL planetary and lunar ephemerides DE440 and DE441. \textit{AJ}, 161, 105.
+\bibitem{klioner2026} Klioner, S. A. (2026). Relativistic time scales in the Solar system. arXiv:2604.16006.
+\bibitem{hobbs2012} Hobbs, G., Coles, W., Manchester, R. N., et al. (2012). Development of a pulsar-based time-scale. \textit{MNRAS}, 427, 2780--2787.
+\bibitem{hobbs2020} Hobbs, G., Guo, L., Caballero, R. N., et al. (2020). A pulsar-based time-scale from the International Pulsar Timing Array. \textit{MNRAS}, 491, 5951--5965.
+\bibitem{donner2020} Donner, J. Y., Verbiest, J. P. W., Tiburzi, C., et al. (2020). Dispersion measure variability for 36 millisecond pulsars at 150 MHz with LOFAR. \textit{A\&A}, 644, A153.
+\bibitem{fixsen2009} Fixsen, D. J. (2009). The temperature of the cosmic microwave background. \textit{ApJ}, 707, 916--920.
+\bibitem{secrest2021} Secrest, N., von Hausegger, S., Rameez, M., et al. (2021). A test of the cosmological principle with quasars. \textit{ApJL}, 908, L51.
+\bibitem{bohme2025} B\"ohme, L., Schwarz, D. J., Tiwari, P., \& Siewert, T. M. (2025). Overdispersed radio source counts and excess radio dipole detection. \textit{Phys. Rev. Lett.}, 135, 191001.
+\bibitem{mittal2024} Mittal, V., Oayda, O. T., \& Lewis, G. F. (2024). The cosmic dipole in the Quaia sample of quasars: a Bayesian analysis. \textit{MNRAS}, 527, 8497--8510.
+\bibitem{meeus1998} Meeus, J. (1998). \textit{Astronomical Algorithms} (2nd ed.). Richmond, VA: Willmann-Bell.
+\bibitem{dr2018} Reingold, E. M., \& Dershowitz, N. (2018). \textit{Calendrical Calculations: The Ultimate Edition} (4th ed.). Cambridge University Press.
+\bibitem{morrison2004} Morrison, L. V., \& Stephenson, F. R. (2004). Historical values of the Earth's clock error $\Delta T$ and the calculation of eclipses. \textit{J. Hist. Astron.}, 35, 327--336.
+\end{thebibliography}
+\end{document}
